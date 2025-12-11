@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Photo Editor</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script defer src="{{ url_for('static', filename='js/ui.js') }}"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body class="app">
+<div id="loader" class="loader hidden"></div>
+
+
+<header class="topbar">
+    <div class="title">Photo Editor</div>
+</header>
+
+<div class="workspace">
+    {% block content %}
+    {% endblock %}
+</div>
+
+</body>
+</html>

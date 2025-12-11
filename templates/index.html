@@ -1,0 +1,147 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div id="loader" class="loader hidden"></div>
+
+<div class="editor-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2 class="sidebar-title">Tools</h2>
+
+        <!-- SECTION: Basic Adjustments -->
+        <div class="tool-section">
+            <h3>Basic Adjustments</h3>
+
+            <!-- inside templates/index.html -->
+<form method="POST">
+    <input type="hidden" name="action" value="brightness">
+    <label>Brightness</label>
+    <input type="range" name="brightness_factor"
+           min="0" max="2" step="0.1"
+           value="{{ ui.brightness }}">
+    <button type="submit">Apply</button>
+</form>
+
+<form method="POST">
+    <input type="hidden" name="action" value="contrast">
+    <label>Contrast</label>
+    <input type="range" name="contrast_factor"
+           min="0" max="2" step="0.1"
+           value="{{ ui.contrast }}">
+    <button type="submit">Apply</button>
+</form>
+
+<form method="POST">
+    <input type="hidden" name="action" value="sharpness">
+    <label>Sharpness</label>
+    <input type="range" name="sharpness_factor"
+           min="0" max="5" step="0.1"
+           value="{{ ui.sharpness }}">
+    <button type="submit">Apply</button>
+</form>
+
+<form method="POST">
+    <input type="hidden" name="action" value="saturation">
+    <label>Saturation</label>
+    <input type="range" name="saturation_factor"
+           min="0" max="2" step="0.1"
+           value="{{ ui.saturation }}">
+    <button type="submit">Apply</button>
+</form>
+
+<form method="POST">
+    <input type="hidden" name="action" value="hue">
+    <label>Hue Shift</label>
+    <input type="range" name="hue_shift"
+           min="-180" max="180" step="1"
+           value="{{ ui.hue }}">
+    <button type="submit">Apply</button>
+</form>
+
+        </div>
+
+        <!-- SECTION: Filters -->
+        <div class="tool-section">
+            <h3>Filters</h3>
+
+            <button onclick="applyEdit('blur', {radius: 2})">Blur</button>
+            <button onclick="applyEdit('sketch', {})">Sketch</button>
+            <button onclick="applyEdit('vignette', {})">Vignette</button>
+        </div>
+
+        <!-- SECTION: Transform -->
+        <div class="tool-section">
+            <h3>Transform</h3>
+
+            <label>Rotate</label>
+            <input type="range" min="-180" max="180" step="1"
+                   value="0"
+                   oninput="updateValue(this)"
+                   onchange="applyEdit('rotate', {angle: this.value})">
+            <span class="value-display">0°</span>
+
+            <button onclick="applyEdit('flip', {mode: 'horizontal'})">Flip Horizontal</button>
+            <button onclick="applyEdit('flip', {mode: 'vertical'})">Flip Vertical</button>
+
+            <h4>Resize</h4>
+            <input type="number" id="resize_w" placeholder="Width">
+            <input type="number" id="resize_h" placeholder="Height">
+            <button onclick="resizeImage()">Apply Resize</button>
+
+            <h4>Crop</h4>
+            <input type="number" id="crop_x" placeholder="X">
+            <input type="number" id="crop_y" placeholder="Y">
+            <input type="number" id="crop_w" placeholder="W">
+            <input type="number" id="crop_h" placeholder="H">
+            <button onclick="cropImage()">Apply Crop</button>
+        </div>
+
+        <!-- SECTION: Annotate -->
+        <div class="tool-section">
+            <h3>Annotate</h3>
+
+            <input type="text" id="text_input" placeholder="Enter text">
+            <input type="number" id="text_x" placeholder="X" value="50">
+            <input type="number" id="text_y" placeholder="Y" value="50">
+            <input type="number" id="text_size" placeholder="Size" value="32">
+            <input type="color" id="text_color" value="#ffffff">
+            <button onclick="addText()">Add Text</button>
+        </div>
+
+        <!-- SYSTEM -->
+        <div class="tool-section">
+            <h3>System</h3>
+
+            <form method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="action" value="upload">
+                <input type="file" name="image" accept="image/*" required>
+                <button type="submit">Upload</button>
+            </form>
+
+            <form method="POST">
+                <input type="hidden" name="action" value="undo">
+                <button type="submit">Undo</button>
+            </form>
+
+            <form method="POST">
+                <input type="hidden" name="action" value="export">
+                <button type="submit">Export</button>
+            </form>
+
+        </div>
+
+    </aside>
+
+    <!-- IMAGE PREVIEW -->
+    <main class="preview-area">
+        {% if image_url %}
+            <img id="preview-img" src="{{ image_url }}" class="preview-image">
+        {% else %}
+            <p class="placeholder-text">Upload an image to begin editing.</p>
+        {% endif %}
+    </main>
+
+</div>
+
+{% endblock %}
